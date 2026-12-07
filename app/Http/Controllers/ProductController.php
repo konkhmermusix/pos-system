@@ -31,7 +31,6 @@ class ProductController extends Controller implements HasMiddleware
             $q->where('status', 1);
         });
 
-        // មុខងារស្វែងរក (Search functionality)
         if ($request->filled('search')) {
             $query->where(function ($q) {
                 $q->where('name', 'like', '%' . request('search') . '%')
@@ -42,10 +41,8 @@ class ProductController extends Controller implements HasMiddleware
             });
         }
 
-        // រៀបចំតាមផលិតផលដែលចូលថ្មីមុន និងធ្វើ Pagination
         $products = $query->latest()->paginate(5);
 
-        // ទាញយកប្រភេទដែលសកម្មសម្រាប់បង្ហាញក្នុង Select Option (Modal បន្ថែម/កែប្រែ)
         $categories = Category::where('status', 1)->orderBy('name')->get();
 
         return view('pages.products.index', compact('products', 'categories'));

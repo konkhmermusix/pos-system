@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'ការទិញទំនិញ')
+@section('title', 'ការទិញទំនិញតាមផ្នែក')
 @section('content')
 <div class="container-fluid">
     <div class="card shadow border-0">

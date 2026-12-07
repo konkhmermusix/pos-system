@@ -15,7 +15,6 @@ class PurchaseController extends Controller implements HasMiddleware
     {
         return [
             new Middleware(function ($request, $next) {
-                // បើជា Cashier (2) គឺដេញចេញភ្លាម
                 if (Auth::check() && (string)Auth::user()->role_id === '2') {
                     return redirect()->route('dashboard.index')->with('error', 'អ្នកគ្មានសិទ្ធិចូលទៅកាន់ទំព័រនេះឡើយ!');
                 }
@@ -89,8 +88,6 @@ class PurchaseController extends Controller implements HasMiddleware
     {
         $purchase = Purchase::findOrFail($id);
 
-        // 🔥 ការពារកំហុសទិន្នន័យ៖ បើមានកូន (Purchase Items) មិនអនុញ្ញាតឱ្យលុបមេឡើយ
-        // សន្មតថាម៉ូដែល Purchase មាន relationship ឈ្មោះ items() ទៅកាន់ PurchaseItem
         if ($purchase->items()->exists()) {
             return redirect()->back()->with('error', 'មិនអាចលុបបានទេ! ព្រោះមានទំនិញទិញចូលកំពុងប្រើប្រាស់វិក្កយបត្រយោងនេះ។');
         }

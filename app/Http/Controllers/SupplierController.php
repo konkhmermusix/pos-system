@@ -14,7 +14,6 @@ class SupplierController extends Controller implements HasMiddleware
     {
         return [
             new Middleware(function ($request, $next) {
-                // បើជា Cashier (2) គឺដេញចេញភ្លាម
                 if (Auth::check() && (string)Auth::user()->role_id === '2') {
                     return redirect()->route('dashboard.index')->with('error', 'អ្នកគ្មានសិទ្ធិចូលទៅកាន់ទំព័រនេះឡើយ!');
                 }
@@ -74,9 +73,6 @@ class SupplierController extends Controller implements HasMiddleware
     public function destroy($id)
     {
         $supplier = Supplier::findOrFail($id);
-
-        // 🔥 ការពារ Data Integrity៖ ប្រសិនបើអ្នកផ្គត់ផ្គង់នេះមានប្រវត្តិទិញទំនិញចូល (Purchases) មិនអនុញ្ញាតឱ្យលុបឡើយ
-        // សន្មតថាម៉ូដែល Supplier មាន relationship ឈ្មោះ purchases() ទៅកាន់ម៉ូដែល Purchase
         if ($supplier->purchases()->exists()) {
             return redirect()->back()->with('error', 'មិនអាចលុបអ្នកផ្គត់ផ្គង់នេះបានទេ! ព្រោះមានទិន្នន័យទិញទំនិញ (Purchases) ពាក់ព័ន្ធនៅក្នុងប្រព័ន្ធ។');
         }

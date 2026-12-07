@@ -32,8 +32,6 @@ class DashboardController extends Controller
             'exchangeRate'  => $exchangeRate,
             'chartLabels'   => [],
             'chartValues'   => [],
-
-            // បន្ថែម Variables ថ្មីៗចូលក្នុង Array នេះ
             'qtyInHand'     => Product::sum('stock_qty'),
             'qtyToReceive'  => Purchase::count(),
             'topItems'      => \App\Models\SaleItem::select('product_id', \DB::raw('SUM(qty) as total_sold'))
@@ -48,7 +46,6 @@ class DashboardController extends Controller
             ]
         ];
 
-        // គណនា Chart (៧ថ្ងៃចុងក្រោយ)
         $salesData = Sale::selectRaw('DATE(created_at) as date, SUM(total_amount) as total')
             ->where('created_at', '>=', Carbon::now()->subDays(6))
             ->groupBy('date')->orderBy('date', 'ASC')->pluck('total', 'date');

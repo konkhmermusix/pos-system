@@ -24,11 +24,17 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+// Route::get('/', function () {
+//     return Auth::check() ? redirect()->route('dashboard.index') : redirect()->route('login');
+// });
+
 Route::get('/', function () {
-    return Auth::check() ? redirect()->route('dashboard.index') : redirect()->route('login');
+    return Auth::check()
+        ? redirect()->route('dashboard.index')
+        : redirect()->route('login');
 });
 
-// 2. PROTECTED ROUTES (ទាំងអស់ប្រើត្រឹម auth middleware)
+// 2. PROTECTED ROUTES
 Route::middleware(['auth'])->group(function () {
     // ផ្ទាំង Dashboard និង Profile
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
@@ -42,7 +48,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/pos/search', [PosController::class, 'search'])->name('pos.search');
     Route::post('/pos', [PosController::class, 'store'])->name('pos.store');
     Route::get('/pos/receipt/{id}', [PosController::class, 'show'])->name('pos.receipt');
-
 
     // STOCK ROUTES
     Route::resource('products', ProductController::class);

@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@100..700&display=swap" rel="stylesheet">
-
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <style>
         body {
             font-family: 'Kantumruy Pro', sans-serif;
@@ -161,7 +161,7 @@
     <div id="sidebar-wrapper">
 
         <div class="sidebar-header">
-            <h4>{{ $setting->shop_name ?? 'LS STORE' }}</h4>
+            <h4>{{ $setting->shop_name ?? 'LS Tech Group' }}</h4>
             <span class="badge mt-2 px-3 py-2 {{ Auth::user()->role_id == 1 ? 'bg-danger' : (Auth::user()->role_id == 2 ? 'bg-success' : 'bg-warning text-dark') }}">
                 @if(Auth::user()->role_id == 1)
                 អ្នកគ្រប់គ្រង (Admin)
@@ -210,7 +210,7 @@
 
             <a href="{{ route('purchases.index') }}"
                 class="{{ request()->is('purchases*') ? 'active' : '' }}">
-                <i class="fas fa-shopping-bag me-2"></i> ការទិញចូល
+                <i class="fas fa-shopping-bag me-2"></i> ការទិញចូលតាមផ្នែក
             </a>
 
             <a href="{{ route('purchase-items.index') }}"
@@ -274,7 +274,7 @@
             </button>
 
             <h6 class="ms-3 mb-0 text-primary fw-bold">
-                POS SYSTEM
+                Management System
             </h6>
 
             <div class="ms-auto fw-bold text-secondary">
@@ -288,10 +288,11 @@
 
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
         $("#menu-toggle").on("click", function() {
@@ -325,11 +326,6 @@
 
             Toastify({
                 text: message,
-                {
-                    {
-                        --🔄បង្ ហា ញសា រ dynamic ទៅ តា ម Session ផ្ ញើ មក--
-                    }
-                }
                 duration: 3000,
                 close: true,
                 gravity: "bottom",

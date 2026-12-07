@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>LS STORE - POS System</title>
+    <title>LS Tech Group Cambodia - POS System</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -88,7 +88,7 @@
                 <div class="card-header bg-white border-0 p-3">
                     <div class="row g-2 align-items-center">
                         <div class="col-md-6">
-                            <h4 class="fw-bold text-primary mb-0">LS STORE POS</h4>
+                            <h4 class="fw-bold text-primary mb-0">LS Tech Group Cambodia</h4>
                         </div>
                         <div class="col-md-6 d-flex gap-2">
                             <div class="input-group">
@@ -119,7 +119,7 @@
 
                 <div class="card-footer bg-white border-0 p-2">
                     <div class="d-flex justify-content-between align-items-center">
-                        <small class="text-muted">© {{ date('Y') }} LS STORE POS</small>
+                        <small class="text-muted">© {{ date('Y') }} LS Tech Group Cambodia</small>
                         <div class="d-flex gap-2">
                             <button class="btn btn-sm btn-outline-secondary" onclick="location.reload()">ស្ដារឡើងវិញ</button>
                             @if(Auth::user()->role_id == 1)
@@ -190,15 +190,37 @@
                     <hr class="my-2">
 
                     <div class="row g-2 mb-3">
+
                         <div class="col-6">
                             <label class="small text-muted">ទទួលប្រាក់ ($)</label>
-                            <input type="number" class="form-control form-control-sm" id="receivedAmount" placeholder="0.00" oninput="calculateChange()">
+                            <input type="number"
+                                class="form-control form-control-sm"
+                                id="receivedAmount"
+                                placeholder="0.00"
+                                oninput="calculateChange()">
                         </div>
-                        <div class="col-6 text-end">
+
+                        <div class="col-6">
+                            <label class="small text-muted">ទទួលប្រាក់ (៛)</label>
+                            <input type="number"
+                                class="form-control form-control-sm"
+                                id="receivedAmountReil"
+                                placeholder="0"
+                                oninput="calculateChange()">
+                        </div>
+
+                        <div class="col-12 text-end mt-2">
                             <label class="small text-muted">ប្រាក់អាប់</label>
-                            <div class="fw-bold text-danger" id="changeAmountDollar">$0.00</div>
-                            <div class="small text-danger" id="changeAmountReil">0 ៛</div>
+
+                            <div class="fw-bold text-danger" id="changeAmountDollar">
+                                $0.00
+                            </div>
+
+                            <div class="small text-danger" id="changeAmountReil">
+                                0 ៛
+                            </div>
                         </div>
+
                     </div>
 
                     <button class="btn btn-success w-100 py-2 fw-bold shadow-sm" onclick="checkout()">
@@ -212,7 +234,7 @@
     <script>
         const EXCHANGE_RATE = 4000;
         let cart = [];
-        
+
         function loadProducts() {
             let search = $('#searchProduct').val();
             let category = $('.category-btn.active').data('id');
@@ -279,14 +301,13 @@
         }
 
         $('#barcodeInput').on('keypress', function(e) {
-            if (e.which === 13) { 
+            if (e.which === 13) {
                 let barcode = $(this).val().trim();
                 if (barcode) {
                     scanToCart(barcode);
                 }
             }
         });
-
     </script>
 
     <script>
@@ -371,20 +392,29 @@
         }
 
         function calculateChange() {
-            let grandTotal = parseFloat(document.getElementById('grandTotal').innerText) || 0;
-            let received = parseFloat(document.getElementById('receivedAmount').value) || 0;
-            let change = received > 0 ? received - grandTotal : 0;
 
-            const changeDollar = document.getElementById('changeAmountDollar');
-            const changeReil = document.getElementById('changeAmountReil');
+            let grandTotal =
+                parseFloat(document.getElementById('grandTotal').innerText) || 0;
 
-            if (change >= 0) {
-                changeDollar.innerText = '$' + change.toFixed(2);
-                changeReil.innerText = Math.round(change * EXCHANGE_RATE).toLocaleString() + ' ៛';
-            } else {
-                changeDollar.innerText = '$0.00';
-                changeReil.innerText = '0 ៛';
-            }
+            let receivedDollar =
+                parseFloat(document.getElementById('receivedAmount').value) || 0;
+
+            let receivedReil =
+                parseFloat(document.getElementById('receivedAmountReil').value) || 0;
+
+            // បម្លែងរៀលទៅ Dollar
+            let totalReceived =
+                receivedDollar + (receivedReil / EXCHANGE_RATE);
+
+            let change = totalReceived - grandTotal;
+
+            if (change < 0) change = 0;
+
+            document.getElementById('changeAmountDollar').innerText =
+                '$' + change.toFixed(2);
+
+            document.getElementById('changeAmountReil').innerText =
+                Math.round(change * EXCHANGE_RATE).toLocaleString() + ' ៛';
         }
 
         function updateQty(index, amount) {
@@ -413,6 +443,7 @@
             document.getElementById('receivedAmount').value = '';
             document.getElementById('changeAmountDollar').innerText = '$0.00';
             document.getElementById('changeAmountReil').innerText = '0 ៛';
+            document.getElementById('receivedAmountReil').value = '';
         }
 
         function checkout() {
@@ -422,7 +453,14 @@
             }
 
             let grandTotal = parseFloat(document.getElementById('grandTotal').innerText) || 0;
-            let received = parseFloat(document.getElementById('receivedAmount').value) || 0;
+            let receivedDollar =
+                parseFloat(document.getElementById('receivedAmount').value) || 0;
+
+            let receivedReil =
+                parseFloat(document.getElementById('receivedAmountReil').value) || 0;
+
+            let received =
+                receivedDollar + (receivedReil / EXCHANGE_RATE);
 
             if (received < grandTotal && document.getElementById('payment_method').value === 'cash') {
                 showAlert('សាច់ប្រាក់ទទួលពីភ្ញៀវ មិនទាន់គ្រប់គ្រាន់នឹងចំនួនសរុបឡើយ!', 'error');
@@ -529,7 +567,7 @@
             }).showToast();
         }
 
-        // ចាប់យកសារពី Session របស់ Laravel បោះមកអូតូ
+        // ចាប់យកសារពី Session របស់ Laravel
         @if(Session::has('success'))
         showAlert("{{ Session::get('success') }}", 'success');
         @endif

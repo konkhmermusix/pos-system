@@ -1,5 +1,5 @@
 @extends('layouts.app')
-
+@section('title', 'ការទិញទំនិញចូលថ្មី')
 @section('content')
 
 <div class="container-fluid">

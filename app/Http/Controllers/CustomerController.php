@@ -14,7 +14,6 @@ class CustomerController extends Controller implements HasMiddleware
     {
         return [
             new Middleware(function ($request, $next) {
-                // បើមិនមែនជា Admin (1) ទេ (ពោលគឺលេខ 2 ឬ 3) គឺដេញចេញទាំងអស់!
                 if (Auth::check() && (string)Auth::user()->role_id !== '1') {
                     return redirect()->route('dashboard.index')->with('error', 'ទំព័រនេះសម្រាប់តែអ្នកគ្រប់គ្រងជាន់ខ្ពស់ប៉ុណ្ណោះ!');
                 }
@@ -27,7 +26,6 @@ class CustomerController extends Controller implements HasMiddleware
     {
         $query = Customer::query();
 
-        // ១. ស្វែងរកតាមឈ្មោះ លេខទូរស័ព្ទ ឬអ៊ីមែល
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
@@ -37,7 +35,6 @@ class CustomerController extends Controller implements HasMiddleware
             });
         }
 
-        // ២. Filter តាមស្ថានភាព Status (active / inactive) ដូច Product
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }

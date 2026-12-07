@@ -19,7 +19,6 @@ class UserController extends Controller implements HasMiddleware
     {
         return [
             new Middleware(function ($request, $next) {
-                // បើមិនមែនជា Admin (1) ទេ (ពោលគឺលេខ 2 ឬ 3) គឺដេញចេញទាំងអស់!
                 if (Auth::check() && (string)Auth::user()->role_id !== '1') {
                     return redirect()->route('dashboard.index')->with('error', 'ទំព័រនេះសម្រាប់តែអ្នកគ្រប់គ្រងជាន់ខ្ពស់ប៉ុណ្ណោះ!');
                 }
@@ -32,7 +31,6 @@ class UserController extends Controller implements HasMiddleware
     {
         $query = User::with('role');
 
-        // ✅ កែប្រែចំណុច Search ការពារ SQL Injection និងខុសលក្ខខណ្ឌ (Logical Grouping)
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
@@ -96,7 +94,6 @@ class UserController extends Controller implements HasMiddleware
     {
         $user = User::findOrFail($id);
 
-        // 🔒 ការពារ៖ មិនឱ្យលុបគណនីខ្លួនឯងដែលកំពុង Login ឡើយ
         if (auth()->id() == $user->id) {
             return redirect()->back()->with('error', 'អ្នកមិនអាចលុបគណនីដែលកំពុងប្រើប្រាស់ផ្ទាល់ខ្លួនបានទេ!');
         }
@@ -117,10 +114,9 @@ class UserController extends Controller implements HasMiddleware
         $insertedCount = 0;
         $skippedCount = 0;
 
-        DB::beginTransaction(); // 🛡️ ប្រើប្រាស់ Transaction ការពារសុវត្ថិភាពទិន្នន័យ
+        DB::beginTransaction();
 
         try {
-            /* ករណីជាឯកសារ TXT */
             if ($extension == 'txt') {
                 $rows = file($file->getRealPath());
 
@@ -135,7 +131,6 @@ class UserController extends Controller implements HasMiddleware
                             'password' => trim($data[3]),
                         ];
 
-                        // ផ្ទៀងផ្ទាត់ទិន្នន័យជួរនីមួយៗ បើខុសលក្ខខណ្ឌ ឬមាន Email រួចហើយគឺ Skip
                         $validator = Validator::make($rowData, [
                             'role_id' => 'required|exists:roles,id',
                             'email'   => 'required|email|unique:users,email',
@@ -155,15 +150,13 @@ class UserController extends Controller implements HasMiddleware
                         $insertedCount++;
                     }
                 }
-            }
-            /* ករណីជាឯកសារ CSV ឬ EXCEL */ else {
+            } else {
                 $rows = Excel::toArray([], $file);
 
                 if (!empty($rows) && isset($rows[0])) {
                     foreach ($rows[0] as $index => $row) {
-                        if ($index == 0) continue; // រំលង Header ជួរទី១
+                        if ($index == 0) continue;
 
-                        // ការពារករណីជួរខ្លះទទេស្អាត (Empty Row)
                         if (!isset($row[0]) || !isset($row[2])) continue;
 
                         $rowData = [
@@ -194,11 +187,11 @@ class UserController extends Controller implements HasMiddleware
                 }
             }
 
-            DB::commit(); // រក្សាទុកចូល Database ពេញលេញបើគ្មានបញ្ហា
+            DB::commit();
 
             return redirect()->back()->with('success', "នាំចូលទិន្នន័យជោគជ័យ ចំនួន៖ {$insertedCount} នាក់ និងបានរំលង (អ៊ីមែលជាន់គ្នា) ចំនួន៖ {$skippedCount} នាក់។");
         } catch (\Exception $e) {
-            DB::rollBack(); // ដកទិន្នន័យចេញវិញទាំងអស់បើមាន Error កម្រិតប្រព័ន្ធ
+            DB::rollBack();
             return redirect()->back()->with('error', 'មានបញ្ហាក្នុងការនាំចូលទិន្នន័យ៖ ' . $e->getMessage());
         }
     }

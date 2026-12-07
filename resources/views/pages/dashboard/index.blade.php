@@ -5,7 +5,7 @@
     {{-- Header --}}
     <div class="mb-4">
         <h4 class="fw-bold text-dark">ផ្ទាំងគ្រប់គ្រង</h4>
-        <p class="text-muted">សួស្តី, {{ Auth::user()->name }}! នេះគឺជាសេចក្តីសង្ខេបសម្រាប់ថ្ងៃនេះ។</p>
+        <p class="text-muted">សួស្តី, {{ Auth::user()->name }}! នេះគឺជាសេចក្តីសង្ខេបសម្រាប់ថ្ងៃនេះ。</p>
     </div>
 
     {{-- ១. ស្ថិតិសំខាន់ៗ (បង្ហាញតាម Role) --}}
@@ -45,18 +45,10 @@
         @endif
     </div>
 
-    {{-- ២. ក្រាហ្វលក់ --}}
+    {{-- ២. ក្រាហ្វលក់ (លុបអាស្ទួនចេញ និងរក្សាទុកតែមួយដែលមាន Wrapper Div) --}}
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body">
             <h6 class="fw-bold mb-3"><i class="fas fa-chart-line me-2 text-primary"></i> របាយការណ៍ចំណូល ៧ថ្ងៃចុងក្រោយ</h6>
-            <canvas id="salesChart" height="80"></canvas>
-        </div>
-
-    </div>
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body">
-            <h6 class="fw-bold mb-3"><i class="fas fa-chart-line me-2 text-primary"></i> របាយការណ៍ចំណូល ៧ថ្ងៃចុងក្រោយ</h6>
-            {{-- បន្ថែម div wrapper នេះដើម្បីជួយឱ្យ Chart មិនបាត់រូប --}}
             <div style="position: relative; height: 300px; width: 100%;">
                 <canvas id="salesChart"></canvas>
             </div>
@@ -128,25 +120,26 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+@section('script')
 <script>
     document.addEventListener("DOMContentLoaded", function() {
+
         const ctx = document.getElementById('salesChart').getContext('2d');
+
+        const chartLabels = @json($chartLabels);
+        const chartValues = @json($chartValues);
+
         new Chart(ctx, {
             type: 'line',
             data: {
-                labels: {
-                    !!json_encode($chartLabels) !!
-                },
+                labels: chartLabels,
                 datasets: [{
                     label: 'ចំណូល ($)',
-                    data: {
-                        !!json_encode($chartValues) !!
-                    },
+                    data: chartValues,
                     borderColor: '#0d6efd',
-                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                    backgroundColor: 'rgba(13,110,253,.15)',
                     fill: true,
-                    tension: 0.3
+                    tension: .3
                 }]
             },
             options: {
@@ -154,6 +147,8 @@
                 maintainAspectRatio: false
             }
         });
+
     });
 </script>
+@endsection
 @endsection

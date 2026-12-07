@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // ១. បង្ហាញទំព័រ Login
     public function showLogin()
     {
         if (Auth::check()) {
@@ -16,10 +15,8 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    // ២. ដំណើរការ Login
     public function login(Request $request)
     {
-        // ផ្ទៀងផ្ទាត់ទម្រង់ទិន្នន័យ
         $credentials = $request->validate([
             'email'    => ['required', 'email'],
             'password' => ['required'],
@@ -29,7 +26,6 @@ class AuthController extends Controller
             'password.required' => 'សូមបញ្ចូលលេខសម្ងាត់',
         ]);
 
-        // ព្យាយាម Login
         $remember = $request->has('remember');
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
@@ -37,13 +33,11 @@ class AuthController extends Controller
                 ->with('success', 'ស្វាគមន៍មកកាន់ LS STORE! អ្នកបានចូលដោយជោគជ័យ។');
         }
 
-        // បើបរាជ័យ
         return back()->withErrors([
             'email' => 'អ៊ីមែល ឬ លេខសម្ងាត់មិនត្រឹមត្រូវទេ',
         ])->onlyInput('email');
     }
 
-    // ៣. ចាកចេញ (Logout)
     public function logout(Request $request)
     {
         Auth::logout();

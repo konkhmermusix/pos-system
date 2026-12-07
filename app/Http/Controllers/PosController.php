@@ -30,15 +30,13 @@ class PosController extends Controller implements HasMiddleware
 
     public function index(Request $request)
     {
-        // បន្ថែម whereHas ដើម្បីពិនិត្យ status របស់ category
         $query = Product::with('category')
             ->where('status', 'active')
             ->where('stock_qty', '>', 0)
             ->whereHas('category', function ($q) {
-                $q->where('status', 1); // ត្រងយកតែ Category ដែលមាន status = 1
+                $q->where('status', 1);
             });
 
-        // Search
         if ($request->search) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
@@ -47,19 +45,16 @@ class PosController extends Controller implements HasMiddleware
             });
         }
 
-        // Filter Category
         if ($request->category_id) {
             $query->where('category_id', $request->category_id);
         }
 
         $products = $query->latest()->get();
 
-        // ចំណាំ៖ នៅកន្លែងនេះ បងគួរតែទាញយកតែ Category ណាដែលមាន status = 1 មកបង្ហាញដែរ
         $categories = Category::where('status', 1)->get();
 
         $customers = Customer::orderBy('name')->get();
 
-        // AJAX Product Grid
         if ($request->ajax()) {
             return view('pages.pos.partials.product_list', compact('products'))->render();
         }

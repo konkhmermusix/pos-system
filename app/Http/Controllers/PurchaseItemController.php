@@ -50,7 +50,6 @@ class PurchaseItemController extends Controller
 
         DB::transaction(function () use ($request, $subtotal) {
 
-            // 1. បញ្ចូល purchase item
             $item = PurchaseItem::create([
                 'purchase_id' => $request->purchase_id,
                 'product_id'  => $request->product_id,
@@ -59,7 +58,6 @@ class PurchaseItemController extends Controller
                 'subtotal'    => $subtotal,
             ]);
 
-            // 2. 🔥 AUTO UPDATE STOCK
             $product = Product::find($request->product_id);
 
             $product->increment('stock_qty', $request->qty);
@@ -89,7 +87,6 @@ class PurchaseItemController extends Controller
 
         DB::transaction(function () use ($item, $request, $diff, $subtotal) {
 
-            // 1. update item
             $item->update([
                 'purchase_id' => $request->purchase_id,
                 'product_id'  => $request->product_id,
@@ -98,7 +95,6 @@ class PurchaseItemController extends Controller
                 'subtotal'    => $subtotal,
             ]);
 
-            // 2. update stock
             $product = Product::find($request->product_id);
 
             if ($product) {

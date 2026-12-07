@@ -1,59 +1,167 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LS Tech Group Cambodia — POS & Inventory Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web-based **Point of Sale (POS) and Inventory Management System** developed by **LS Tech Group Cambodia** using **Laravel 12**, **Bootstrap 5**, and **MySQL**, featuring a **Khmer-language UI** (`Kantumruy Pro`) and **dual-currency support (USD `$` & KHR `៛`)**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Key Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Role-Based Dashboard**
+  - Daily sales revenue (USD & KHR), invoice count, low-stock alerts, and user/customer totals.
+  - Interactive **7-day sales revenue line chart** powered by Chart.js.
+  - Inventory summary, top-selling products, and recent transactions table.
+- **Point of Sale (POS)**
+  - Fast split-screen checkout interface with AJAX live search and category filtering.
+  - **Barcode scanning** support (`/pos/scan-product`) with active & stock validation.
+  - Customer selection, percentage discounts, received/change calculation, and payment method tracking.
+  - Transactional checkout that automatically deducts product stock and generates a printable receipt.
+- **Inventory & Purchasing Management**
+  - **Products**: Barcode, cost price, selling price, stock quantity, low-stock alert threshold, product image upload, and status (`active`/`inactive`).
+  - **Categories & Suppliers**: Full CRUD management.
+  - **Purchases & Purchase Items**: Track supplier purchase orders and incoming stock items.
+- **Sales Reports & Invoices**
+  - Summary metrics for total sales, revenue in KHR, products, and customers.
+  - Paginated sales history and detailed invoice view.
+- **Users, Roles & System Settings**
+  - Role-based access control (**Admin**, **Cashier**, **Stock**).
+  - User management with **Excel import** (`maatwebsite/excel`).
+  - Store configuration: shop name, phone, email, address, USD-to-KHR exchange rate, invoice prefix, and default stock alert threshold.
+  - Personal profile management for logged-in users.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Tech Stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Layer                     | Technology                                                   |
+| ------------------------- | ------------------------------------------------------------ |
+| **Backend**         | PHP 8.2+, Laravel 12, Laravel Sanctum                        |
+| **Database**        | MySQL (`web_development_2`)                                |
+| **Frontend**        | Blade Templates, Bootstrap 5.3, jQuery 3.6, Font Awesome 6.4 |
+| **Charts & Alerts** | Chart.js, SweetAlert2, Toastify.js                           |
+| **Build & Styling** | Vite 7, Tailwind CSS 4                                       |
+| **Packages**        | `maatwebsite/excel` (Excel import)                         |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## User Roles & Permissions
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Role                                | Access Scope                                                                             |
+| ----------------------------------- | ---------------------------------------------------------------------------------------- |
+| **Admin** (`role_id = 1`)   | Full access: Dashboard, POS, Inventory, Customers, Sales Reports, Users, Roles, Settings |
+| **Cashier** (`role_id = 2`) | Dashboard, POS terminal, receipts & invoices, profile                                    |
+| **Stock** (`role_id = 3`)   | Dashboard, Products, Categories, Suppliers, Purchases, Purchase Items, profile           |
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Installation & Setup
 
-## Contributing
+### Prerequisites
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP `>= 8.2`
+- Composer
+- Node.js & npm
+- MySQL (or MariaDB)
 
-## Code of Conduct
+### Step-by-Step Setup
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. **Clone the repository**
 
-## Security Vulnerabilities
+   ```bash
+   git clone https://github.com/<your-username>/pos-system.git
+   cd pos-system
+   ```
+2. **Install PHP & Node dependencies**
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   ```bash
+   composer install
+   npm install
+   ```
+3. **Configure environment**
+
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+   Update `.env` with your MySQL database credentials:
+
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=web_development_2
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+4. **Run migrations and seeders**
+
+   ```bash
+   php artisan migrate --seed
+   ```
+5. **Build frontend assets and start the server**
+
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+
+   Or run the combined development command (server + queue + Vite):
+
+   ```bash
+   composer run dev
+   ```
+6. Open your browser and visit `http://127.0.0.1:8000`.
+
+---
+
+## Default Seeded Accounts
+
+After running `php artisan db:seed` (`DatabaseSeeder`), you can sign in with:
+
+| Role              | Email                 | Password   |
+| ----------------- | --------------------- | ---------- |
+| **Admin**   | `admin@gmail.com`   | `123456` |
+| **Stock**   | `stock@gmail.com`   | `123456` |
+| **Cashier** | `cashier@gmail.com` | `123456` |
+
+> **Note:** Remember to change the default passwords before deploying to production.
+
+---
+
+## Project Structure
+
+```text
+├── app/
+│   ├── Http/Controllers/   # Auth, Dashboard, POS, Products, Purchases, Reports, Users, Settings
+│   ├── Http/Middleware/    # Role & admin access middleware
+│   └── Models/             # Product, Category, Supplier, Purchase, Sale, Customer, User, Role, Setting
+├── database/
+│   ├── migrations/         # Database schema migrations
+│   └── seeders/            # RoleSeeder & UserSeeder
+├── resources/views/
+│   ├── auth/               # Login view
+│   ├── layouts/            # Admin layout (app) & POS layout (apppos)
+│   └── pages/              # Dashboard, POS, Inventory, Purchases, Reports, Users, Settings
+└── routes/
+    └── web.php             # Web & POS routes
+```
+
+---
+
+## Running Tests
+
+```bash
+composer test
+```
+
+---
+
+## Author
+
+Developed by **LS Tech Group Cambodia**.
+
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

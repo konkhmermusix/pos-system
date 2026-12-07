@@ -14,7 +14,6 @@ class CategoryController extends Controller implements HasMiddleware
     {
         return [
             new Middleware(function ($request, $next) {
-                // បើជា Cashier (2) គឺដេញចេញភ្លាម
                 if (Auth::check() && (string)Auth::user()->role_id === '2') {
                     return redirect()->route('dashboard.index')->with('error', 'អ្នកគ្មានសិទ្ធិចូលទៅកាន់ទំព័រនេះឡើយ!');
                 }
